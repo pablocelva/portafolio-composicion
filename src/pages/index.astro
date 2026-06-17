@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProyectoCard from '../components/ProyectoCard.astro';
+import { proyectos } from '../data/proyectos';
+
+const destacados = proyectos.filter(p => p.destacado);
+---
+<BaseLayout
+  title="Compositor Musical para Videojuegos | Tu Nombre"
+  description="Composición musical para videojuegos, animación y producción audiovisual. Clases de música y producción musical profesional."
+>
+  <Hero proyectos={destacados} />
+
+  {destacados.length > 0 && (
+    <section class="section">
+      <div class="section__inner">
+        <h2 class="section__title">Proyectos destacados</h2>
+        <div class="grid">
+          {destacados.map(p => <ProyectoCard proyecto={p} />)}
+        </div>
+        <a href="/proyectos" class="link">Ver todos los proyectos →</a>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .section {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .section__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .section__title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-lg);
+  }
+
+  .link {
+    display: inline-block;
+    margin-top: var(--space-lg);
+    font-weight: 600;
+  }
+</style>

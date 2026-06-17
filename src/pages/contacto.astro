@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+<BaseLayout
+  title="Contacto | Tu Nombre"
+  description="Ponte en contacto para proyectos de composición, producción o clases de música."
+>
+  <section class="page">
+    <div class="page__inner">
+      <div class="contacto">
+        <div class="contacto__info">
+          <h1>Contacto</h1>
+          <p>
+            ¿Tienes un proyecto en mente? Escríbeme y hablemos.
+          </p>
+          <div class="redes">
+            <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .page__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .contacto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .contacto__info h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .contacto__info p {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .redes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .redes a {
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .contacto {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

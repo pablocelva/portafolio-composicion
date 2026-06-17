@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Página no encontrada | Tu Nombre" description="La página que buscas no existe.">
+  <section class="not-found">
+    <h1>404</h1>
+    <p>Página no encontrada</p>
+    <a href="/">Volver al inicio</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+  }
+
+  .not-found h1 {
+    font-size: 5rem;
+    color: var(--color-primary);
+  }
+
+  .not-found p {
+    color: var(--color-text-muted);
+  }
+</style>

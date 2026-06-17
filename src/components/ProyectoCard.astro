@@ -1,0 +1,92 @@
+---
+import type { Proyecto } from '../data/proyectos';
+
+export interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+---
+<article class="card">
+  {proyecto.embedUrl && (
+    <div class="card__media">
+      <iframe
+        src={proyecto.embedUrl}
+        title={proyecto.titulo}
+        loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope"
+        allowfullscreen
+      ></iframe>
+    </div>
+  )}
+  <div class="card__body">
+    <span class="card__tag">{proyecto.categoria}</span>
+    <h3 class="card__title">{proyecto.titulo}</h3>
+    <p class="card__desc">{proyecto.descripcion}</p>
+    <div class="card__tags">
+      {proyecto.tags.map(tag => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .card__media iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+  }
+
+  .card__body {
+    padding: var(--space-lg);
+  }
+
+  .card__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+  }
+
+  .card__title {
+    margin-bottom: var(--space-sm);
+  }
+
+  .card__desc {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+</style>

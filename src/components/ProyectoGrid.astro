@@ -1,0 +1,83 @@
+---
+import ProyectoCard from './ProyectoCard.astro';
+import type { Proyecto } from '../data/proyectos';
+
+export interface Props {
+  proyectos: Proyecto[];
+  mostrarFiltros?: boolean;
+}
+
+const { proyectos, mostrarFiltros = true } = Astro.props;
+const categorias = ['todos', 'videojuego', 'animacion', 'audiovisual'] as const;
+---
+{mostrarFiltros && (
+  <div class="filtros">
+    {categorias.map(cat => (
+      <button class="filtro-btn" data-filter={cat}>
+        {cat === 'todos' ? 'Todos' : cat.charAt(0).toUpperCase() + cat.slice(1)}
+      </button>
+    ))}
+  </div>
+)}
+<div class="grid">
+  {proyectos.map(proyecto => (
+    <ProyectoCard proyecto={proyecto} />
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.filtro-btn');
+  const grid = document.querySelector('.grid');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      const cards = grid.querySelectorAll('article');
+      cards.forEach(card => {
+        const tag = card.querySelector('.card__tag');
+        if (filter === 'todos' || tag?.textContent === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  if (buttons.length > 0) buttons[0].classList.add('active');
+</script>
+
+<style>
+  .filtros {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .filtro-btn {
+    padding: 0.5em 1em;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: var(--color-surface-alt);
+    color: var(--color-text-muted);
+    transition: all var(--transition);
+    border: 1px solid var(--color-border);
+  }
+
+  .filtro-btn:hover,
+  .filtro-btn.active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-lg);
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+interface Testimonio {
+  texto: string;
+  autor: string;
+  rol: string;
+}
+
+const testimonios: Testimonio[] = [
+  {
+    texto: 'Un trabajo excepcional. La música elevó nuestro proyecto a otro nivel.',
+    autor: 'Cliente Satisfecho',
+    rol: 'Director de Videojuego',
+  },
+  {
+    texto: 'Profesionalismo y talento. Totalmente recomendado.',
+    autor: 'Otro Cliente',
+    rol: 'Productor Audiovisual',
+  },
+];
+---
+<section class="testimonios">
+  <h2 class="testimonios__title">Lo que dicen</h2>
+  <div class="testimonios__grid">
+    {testimonios.map(t => (
+      <blockquote class="testimonio">
+        <p class="testimonio__texto">&ldquo;{t.texto}&rdquo;</p>
+        <footer>
+          <strong>{t.autor}</strong>
+          <span>{t.rol}</span>
+        </footer>
+      </blockquote>
+    ))}
+  </div>
+</section>
+
+<style>
+  .testimonios__title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .testimonios__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-lg);
+  }
+
+  .testimonio {
+    background: var(--color-surface-alt);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .testimonio__texto {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+  }
+
+  .testimonio footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .testimonio strong {
+    font-size: 0.875rem;
+  }
+
+  .testimonio span {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+</style>

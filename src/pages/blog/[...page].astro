@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  const posts = await getCollection('blog');
+  const sorted = posts.sort(
+    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  );
+  return paginate(sorted, { pageSize: 10 });
+}
+
+const { page } = Astro.props;
+---
+<BaseLayout
+  title="Blog | Tu Nombre"
+  description="Artículos sobre composición musical, producción y música para videojuegos."
+>
+  <section class="page">
+    <div class="page__inner">
+      <h1>Blog</h1>
+      {page.data.length === 0 && <p>Próximamente...</p>}
+      {page.data.map(post => (
+        <article class="post">
+          <a href={`/blog/${post.slug}/`}>
+            <h2>{post.data.title}</h2>
+          </a>
+          <time>{post.data.pubDate.toLocaleDateString('es')}</time>
+          {post.data.description && <p>{post.data.description}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .page__inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+  }
+
+  .post {
+    margin-bottom: var(--space-xl);
+  }
+
+  .post time {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-xs);
+  }
+
+  .post p {
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+</style>

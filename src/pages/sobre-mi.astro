@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import Testimonios from '../components/Testimonios.astro';
+---
+<BaseLayout
+  title="Sobre mí | Tu Nombre"
+  description="Compositor musical apasionado por los videojuegos, la animación y la producción audiovisual."
+>
+  <section class="page">
+    <div class="page__inner">
+      <div class="bio">
+        <div class="bio__text">
+          <h1>Sobre mí</h1>
+          <p>
+            Soy un compositor musical apasionado por contar historias a través del sonido.
+            Mi trabajo abarca desde bandas sonoras orquestales para videojuegos hasta
+            paisajes sonoros para animación y producción audiovisual.
+          </p>
+          <p>
+            También imparto clases de música y producción, compartiendo todo lo que
+            he aprendido en mi trayectoria profesional.
+          </p>
+        </div>
+      </div>
+
+      <div class="secciones">
+        <Timeline />
+        <Testimonios />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .page__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .bio {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .bio__text {
+    max-width: var(--content-width);
+  }
+
+  .bio__text p {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin-top: var(--space-md);
+  }
+
+  .secciones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+</style>

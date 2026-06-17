@@ -1,0 +1,115 @@
+---
+import type { Proyecto } from '../data/proyectos';
+
+export interface Props {
+  proyectos: Proyecto[];
+}
+
+const { proyectos } = Astro.props;
+---
+<section class="hero">
+  <div class="hero__content">
+    <h1 class="hero__title">Música que<br />cuenta historias</h1>
+    <p class="hero__subtitle">
+      Composición musical para videojuegos, animación y producción audiovisual.
+      También ofrezco clases de música y producción.
+    </p>
+    <div class="hero__actions">
+      <a href="/proyectos" class="btn btn--primary">Ver proyectos</a>
+      <a href="/contacto" class="btn btn--outline">Contáctame</a>
+    </div>
+  </div>
+  {proyectos.length > 0 && (
+    <div class="hero__reel">
+      <iframe
+        src={proyectos[0].embedUrl}
+        title={proyectos[0].titulo}
+        loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope"
+        allowfullscreen
+      ></iframe>
+    </div>
+  )}
+</section>
+
+<style>
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+    min-height: 70vh;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    margin-top: var(--space-md);
+    max-width: var(--content-width);
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .hero__reel iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: all var(--transition);
+  }
+
+  .btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .btn--primary:hover {
+    opacity: 0.9;
+    text-decoration: none;
+  }
+
+  .btn--outline {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .btn--outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      min-height: auto;
+    }
+
+    .hero__actions {
+      justify-content: center;
+    }
+  }
+</style>
